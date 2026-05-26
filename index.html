@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimátní Databázový Test (199 otázek)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar for better styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 py-4 px-4 sm:px-6 sticky top-0 z-10 shadow-sm dark:bg-slate-900 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-500 p-2.5 rounded-xl text-white shadow-md shadow-brand-500/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight">Databázový Maraton</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Kompletní interaktivní systém (199 otázek & studijní slovník)</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+                <!-- Navigation Tabs -->
+                <button id="tabTestBtn" class="px-4 py-2 text-sm font-semibold rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-300">Test</button>
+                <button id="tabVocabBtn" class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Slovníček (199)</button>
+                
+                <span class="border-l border-slate-200 h-6 mx-1 dark:border-slate-700"></span>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
+                    <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+        
+        <!-- SECTION 1: STUDY VOCABULARY (SLOVNÍČEK) -->
+        <section id="vocabSection" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm dark:bg-slate-900 dark:border-slate-800 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold tracking-tight">Studijní Slovníček Pojmů</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Kompletní přehled všech 199 definic. Můžeš zde vyhledávat nebo filtrovat podle tématu.</p>
+                    </div>
+                    <div class="text-xs bg-slate-100 text-slate-600 font-semibold px-3 py-1.5 rounded-lg dark:bg-slate-800 dark:text-slate-300 self-start md:self-auto">
+                        Celkem pojmů: <span id="vocabTotalCount">199</span>
+                    </div>
+                </div>
+
+                <!-- Filters & Search -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                    <div class="relative md:col-span-2">
+                        <input type="text" id="vocabSearch" placeholder="Hledat pojem nebo text definice..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-850 dark:focus:ring-brand-500/40">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <select id="vocabCatFilter" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-850">
+                            <option value="all">Všechny kategorie</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vocabulary Cards List -->
+            <div id="vocabListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Dynamically populated card elements -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: TEST MAIN TAB -->
+        <section id="testSection" class="space-y-6">
+            
+            <!-- WELCOME SCREEN -->
+            <section id="welcomeScreen" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm dark:bg-slate-900 dark:border-slate-800 space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-3 py-1 rounded-full dark:bg-brand-900/40 dark:text-brand-300">Kompletní teoretický rozsah</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Otestuj se z databázové teorie</h2>
+                    <p class="text-slate-600 dark:text-slate-300">
+                        Tento test obsahuje generované otázky přímo ze seznamu **199 norem a definic**. Klamné možnosti jsou sestaveny z podobných pojmů ze stejného okruhu. Pouze ten, kdo teorii opravdu perfektně ovládá, získá plný počet bodů!
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 pt-4">
+                    <!-- Nastavení -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 dark:bg-slate-900/40 dark:border-slate-800 space-y-4">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                            Konfigurace Testu
+                        </h3>
+                        
+                        <!-- Herní režim -->
+                        <div class="space-y-2">
+                            <label class="block font-semibold text-xs uppercase tracking-wider text-slate-400">Zvol si herní režim:</label>
+                            <div class="grid grid-cols-1 gap-2">
+                                <label class="relative flex items-start p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-800/40">
+                                    <input type="radio" name="gameMode" value="practice" checked class="mt-1 text-brand-600 focus:ring-brand-500">
+                                    <span class="ml-3">
+                                        <span class="block text-sm font-bold">Cvičný režim (Doporučeno)</span>
+                                        <span class="block text-xs text-slate-500 dark:text-slate-400">Okamžitá zpětná vazba s vysvětlením ihned po každém kliknutí.</span>
+                                    </span>
+                                </label>
+                                <label class="relative flex items-start p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-800/40">
+                                    <input type="radio" name="gameMode" value="exam" class="mt-1 text-brand-600 focus:ring-brand-500">
+                                    <span class="ml-3">
+                                        <span class="block text-sm font-bold">Ostrá zkouška</span>
+                                        <span class="block text-xs text-slate-500 dark:text-slate-400">Odpovídáš kontinuálně, celkové vyhodnocení chyb uvidíš až na samotném konci.</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Počet otázek -->
+                        <div class="space-y-2">
+                            <label class="block font-semibold text-xs uppercase tracking-wider text-slate-400">Počet otázek k vygenerování:</label>
+                            <select id="questionsCountSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                <option value="10">Rychlý test (10 otázek)</option>
+                                <option value="25" selected>Standardní test (25 otázek)</option>
+                                <option value="50">Velký test (50 otázek)</option>
+                                <option value="100">Super test (100 otázek)</option>
+                                <option value="all">Maratonský test (Všech 199 otázek!)</option>
+                            </select>
+                        </div>
+
+                        <!-- Shuffling -->
+                        <div class="flex items-center space-x-3 pt-1">
+                            <input type="checkbox" id="shuffleQuestions" checked class="rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                            <label for="shuffleQuestions" class="text-sm font-medium text-slate-700 dark:text-slate-300 select-none">Náhodné pořadí otázek i odpovědí</label>
+                        </div>
+                    </div>
+
+                    <!-- Filtrování kategorií -->
+                    <div class="bg-brand-50/40 p-6 rounded-2xl border border-brand-100 dark:bg-slate-900/20 dark:border-brand-900/30 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-lg text-brand-700 dark:text-brand-300 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                                Výběr témat k otestování:
+                            </h3>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 pb-1">Můžeš zaškrtnout pouze okruhy, které chceš právě teď procvičovat.</div>
+                            
+                            <div id="categoryCheckboxes" class="space-y-2 max-h-48 overflow-y-auto pr-2">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                        
+                        <button id="startBtn" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 px-6 rounded-xl transition duration-150 transform active:scale-95 shadow-lg shadow-brand-500/20">
+                            Spustit vybraný test
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GAMEPLAY SCREEN -->
+            <section id="gameplayScreen" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm dark:bg-slate-900 dark:border-slate-800 space-y-6">
+                <!-- Progress & Stats -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
+                    <div class="space-y-1">
+                        <span id="questionCounter" class="text-xs font-extrabold uppercase tracking-wider text-brand-500">Otázka 1 z 50</span>
+                        <h3 id="questionCategory" class="text-sm font-medium text-slate-500 dark:text-slate-400">Kategorie</h3>
+                    </div>
+                    <!-- Controls/Score -->
+                    <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto text-sm font-bold">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400">
+                                <span>Správně:</span>
+                                <span id="scoreCorrect" class="text-base font-extrabold">0</span>
+                            </div>
+                            <div class="flex items-center space-x-1.5 text-rose-500 dark:text-rose-400">
+                                <span>Chybně:</span>
+                                <span id="scoreWrong" class="text-base font-extrabold">0</span>
+                            </div>
+                        </div>
+                        <button id="quitBtn" class="text-xs text-rose-500 hover:text-rose-600 font-semibold border border-rose-200 hover:border-rose-300 px-3 py-1.5 rounded-lg transition dark:border-rose-900/40 dark:hover:border-rose-800">
+                            Ukončit test
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 rounded-full h-2.5 dark:bg-slate-800">
+                    <div id="progressBar" class="bg-brand-500 h-2.5 rounded-full transition-all duration-300" style="width: 2%"></div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="space-y-2">
+                    <h2 id="questionText" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100">Loading question...</h2>
+                </div>
+
+                <!-- Options Grid -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-3 pt-2">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <!-- Feedback / Explanation Panel (Visible in practice mode after answering) -->
+                <div id="feedbackPanel" class="hidden p-5 rounded-xl border transition-all duration-300">
+                    <div class="flex items-start space-x-3">
+                        <div id="feedbackIcon" class="p-1.5 rounded-full text-white mt-0.5 flex-shrink-0">
+                            <!-- SVG Icon -->
+                        </div>
+                        <div class="space-y-1">
+                            <h4 id="feedbackTitle" class="font-bold text-base">Výsledek</h4>
+                            <p id="feedbackExplanation" class="text-sm text-slate-600 dark:text-slate-300">Explanation text.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer / Controls -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <button id="skipBtn" class="text-sm text-slate-500 hover:text-slate-700 font-semibold px-4 py-2 rounded-lg transition dark:text-slate-400 dark:hover:text-slate-300">
+                        Přeskočit otázku
+                    </button>
+                    <button id="nextBtn" class="hidden bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-6 rounded-xl transition duration-150 active:scale-95 dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900 shadow-md">
+                        Další otázka
+                    </button>
+                </div>
+            </section>
+
+            <!-- RESULTS SCREEN -->
+            <section id="resultsScreen" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm dark:bg-slate-900 dark:border-slate-800 space-y-8">
+                <div class="text-center space-y-4">
+                    <div class="inline-flex p-4 bg-brand-50 rounded-full dark:bg-brand-900/20 text-brand-500 mb-2">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-extrabold tracking-tight">Test je úspěšně dokončen!</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Podívej se na své podrobné vyhodnocení níže.</p>
+                </div>
+
+                <!-- Score Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center dark:bg-slate-900/40 dark:border-slate-800">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Celkové Skóre</span>
+                        <span id="finalScoreText" class="block text-4xl font-extrabold text-slate-800 dark:text-white mt-1">45 / 50</span>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center dark:bg-slate-900/40 dark:border-slate-800">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Procentuální úspěšnost</span>
+                        <span id="finalPercentText" class="block text-4xl font-extrabold text-brand-500 mt-1">90 %</span>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center dark:bg-slate-900/40 dark:border-slate-800">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Verdikt</span>
+                        <span id="finalVerdictText" class="block text-lg font-bold mt-3">Skvělý výsledek!</span>
+                    </div>
+                </div>
+
+                <!-- Mistakes review -->
+                <div id="mistakesReviewContainer" class="space-y-4 hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            Přehled chyb k zopakování:
+                        </h3>
+                        <button id="retryMistakesBtn" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-md shadow-rose-500/10">
+                            Spustit test pouze z chybných otázek
+                        </button>
+                    </div>
+                    <div id="mistakesList" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Reset Action -->
+                <div class="flex justify-center pt-4">
+                    <button id="restartBtn" class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 px-8 rounded-xl transition duration-150 transform active:scale-95 shadow-lg shadow-brand-500/20">
+                        Přejít na úvodní stránku
+                    </button>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Footer copyright -->
+    <footer class="py-6 border-t border-slate-200 bg-white text-center text-xs text-slate-400 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-500">
+        <p>© 2026 Databázový Výukový Systém • Kompletní rozsah 199 témat</p>
+    </footer>
+
+    <!-- Database Questions Dataset -->
+    <script>
+        const QUESTIONS_DATA = [
+            { q: "Co je databáze?", a: "Databáze je organizovaná kolekce dat uložená tak, aby šla bezpečně a rychle vyhledávat, měnit a spravovat.", term: "Databáze", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Co je DBMS?", a: "DBMS (Database Management System) je software, který databázi spravuje, například Oracle Database.", term: "DBMS", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Jaký je rozdíl mezi daty a informací?", a: "Data jsou surové hodnoty bez kontextu, informace je smysluplný výsledek získaný z dat, například měsíční tržba vypočítaná z objednávek.", term: "Data", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Co je tabulka v relační databázi?", a: "Tabulka je základní objekt, který ukládá data do řádků a sloupců.", term: "Tabulka", cat: "Základy & Pojmy", sub: "structure" },
+            { q: "Co je řádek tabulky?", a: "Řádek je jeden konkrétní záznam v tabulce, například jeden student.", term: "Řádek", cat: "Základy & Pojmy", sub: "structure" },
+            { q: "Co je sloupec tabulky?", a: "Sloupec je jedna vlastnost záznamu, například jméno nebo datum narození.", term: "Sloupec", cat: "Základy & Pojmy", sub: "structure" },
+            { q: "Co je primární klíč?", a: "Primární klíč je sloupec nebo kombinace sloupců, která jednoznačně identifikuje každý řádek a nesmí obsahovat NULL.", term: "Primární klíč", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co je cizí klíč?", a: "Cizí klíč je sloupec nebo kombinace sloupců, která odkazuje na primární nebo unikátní klíč jiné tabulky.", term: "Cizí klíč", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co je relační databáze?", a: "Relační databáze ukládá data do tabulek a umožňuje mezi nimi definovat vztahy pomocí klíčů.", term: "Relační databáze", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Co znamená SQL?", a: "SQL (Structured Query Language) je jazyk pro práci s relačními databázemi, například pro dotazy, změny dat a změny struktury.", term: "SQL", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Co je Oracle Database?", a: "Oracle Database je komerční relační databázový systém používaný hlavně ve firmách a větších informačních systémech.", term: "Oracle Database", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Co je schéma databáze?", a: "Schéma je logická skupina databázových objektů, například tabulek, pohledů a procedur, typicky patřících jednomu uživateli.", term: "Schéma", cat: "Základy & Pojmy", sub: "structure" },
+            { q: "Co je databázová tabulka fakticky v praxi?", a: "Je podobná excelovému listu, ale má pevnější pravidla, datové typy, vazby, omezení a řízený přístup.", term: "databázová tabulka v praxi", cat: "Základy & Pojmy", sub: "structure" },
+            { q: "Co je NULL?", a: "NULL znamená neznámou, chybějící nebo nevyplněnou hodnotu; není to totéž co nula nebo prázdný text.", term: "NULL", cat: "Integritní omezení & Klíče", sub: "null_handling" },
+            { q: "Co znamená NOT NULL?", a: "Sloupec musí mít vždy vyplněnou hodnotu a nesmí obsahovat NULL.", term: "NOT NULL", cat: "Integritní omezení & Klíče", sub: "null_handling" },
+            { q: "Co znamená UNIQUE?", a: "Hodnoty ve sloupci nebo kombinaci sloupců se nesmí duplicitně opakovat; v Oracle může UNIQUE obsahovat více hodnot NULL.", term: "UNIQUE", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co znamená CHECK?", a: "CHECK omezuje povolené hodnoty podle zadané podmínky, například věk >= 18.", term: "CHECK", cat: "Integritní omezení & Klíče", sub: "checks" },
+            { q: "Co znamená DEFAULT?", a: "DEFAULT nastaví výchozí hodnotu, pokud uživatel při vložení žádnou hodnotu nezadá.", term: "DEFAULT", cat: "Integritní omezení & Klíče", sub: "checks" },
+            { q: "Co je index?", a: "Index je pomocná datová struktura, která zrychluje vyhledávání a řazení dat v tabulce.", term: "Index", cat: "Výkon, Indexy & Bezpečnost", sub: "indexes" },
+            { q: "Kdy index může škodit?", a: "Při častých zápisech může zpomalovat INSERT, UPDATE a DELETE, protože se musí aktualizovat i indexy.", term: "Index", cat: "Výkon, Indexy & Bezpečnost", sub: "indexes" },
+            { q: "Co dělá příkaz SELECT?", a: "SELECT vybírá data z tabulek, pohledů nebo výsledků jiných dotazů.", term: "SELECT", cat: "SQL DQL (Výběr dat)", sub: "dql_keywords" },
+            { q: "Co dělá klauzule FROM?", a: "FROM určuje, ze které tabulky, pohledu nebo poddotazu se data čtou.", term: "FROM", cat: "SQL DQL (Výběr dat)", sub: "dql_keywords" },
+            { q: "Co dělá klauzule WHERE?", a: "WHERE filtruje řádky podle podmínky ještě před seskupením.", term: "WHERE", cat: "SQL DQL (Výběr dat)", sub: "dql_keywords" },
+            { q: "Co dělá ORDER BY?", a: "ORDER BY seřadí výsledek dotazu podle jednoho nebo více sloupců.", term: "ORDER BY", cat: "SQL DQL (Výběr dat)", sub: "dql_keywords" },
+            { q: "Co znamená ASC a DESC?", a: "ASC znamená vzestupné řazení, DESC sestupné řazení.", term: "ASC a DESC", cat: "SQL DQL (Výběr dat)", sub: "dql_keywords" },
+            { q: "Co dělá DISTINCT?", a: "DISTINCT odstraní duplicitní řádky z výsledku dotazu.", term: "DISTINCT", cat: "SQL DQL (Výběr dat)", sub: "dql_keywords" },
+            { q: "Co dělá operátor IN?", a: "IN testuje, zda hodnota patří do seznamu hodnot nebo do výsledku poddotazu.", term: "IN", cat: "SQL DQL (Výběr dat)", sub: "dql_operators" },
+            { q: "Co dělá BETWEEN?", a: "BETWEEN vybírá hodnoty v intervalu včetně obou hranic.", term: "BETWEEN", cat: "SQL DQL (Výběr dat)", sub: "dql_operators" },
+            { q: "Co dělá LIKE?", a: "LIKE vyhledává text podle vzoru.", term: "LIKE", cat: "SQL DQL (Výběr dat)", sub: "dql_operators" },
+            { q: "Jaké zástupné znaky používá LIKE?", a: "Procento (%) znamená libovolný počet znaků, podtržítko (_) znamená právě jeden znak.", term: "zástupné znaky LIKE", cat: "SQL DQL (Výběr dat)", sub: "dql_operators" },
+            { q: "Co dělá IS NULL?", a: "IS NULL vybírá řádky, kde je hodnota NULL.", term: "IS NULL", cat: "SQL DQL (Výběr dat)", sub: "null_handling" },
+            { q: "Co dělá IS NOT NULL?", a: "IS NOT NULL vybírá řádky, kde hodnota není NULL.", term: "IS NOT NULL", cat: "SQL DQL (Výběr dat)", sub: "null_handling" },
+            { q: "Co je alias sloupce?", a: "Alias je dočasný název sloupce nebo výrazu ve výsledku dotazu.", term: "Alias sloupce", cat: "SQL DQL (Výběr dat)", sub: "aliases" },
+            { q: "Co je alias tabulky?", a: "Alias tabulky je kratší dočasný název tabulky v dotazu, který zlepšuje čitelnost zápisu.", term: "Alias tabulky", cat: "SQL DQL (Výběr dat)", sub: "aliases" },
+            { q: "Jaké je logické pořadí vyhodnocení SELECTu?", a: "Obvykle FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY; praktický optimalizátor databáze ale může fyzické provedení změnit.", term: "Logické pořadí vyhodnocení", cat: "SQL DQL (Výběr dat)", sub: "dql_order" },
+            { q: "Co je agregace?", a: "Agregace počítá souhrnné hodnoty nad více řádky, například počet, součet nebo průměr.", term: "Agregace", cat: "Agregace & Seskupování", sub: "aggr_base" },
+            { q: "Co dělá COUNT?", a: "COUNT počítá počet řádků nebo počet neprázdných hodnot ve sloupci.", term: "COUNT", cat: "Agregace & Seskupování", sub: "aggr_funcs" },
+            { q: "Co dělá SUM?", a: "SUM sčítá číselné hodnoty.", term: "SUM", cat: "Agregace & Seskupování", sub: "aggr_funcs" },
+            { q: "Co dělá AVG?", a: "AVG počítá aritmetický průměr z nenulových hodnot.", term: "AVG", cat: "Agregace & Seskupování", sub: "aggr_funcs" },
+            { q: "Co dělá MIN a MAX?", a: "MIN vrátí nejmenší hodnotu, MAX vrátí největší hodnotu.", term: "MIN a MAX", cat: "Agregace & Seskupování", sub: "aggr_funcs" },
+            { q: "Co dělá GROUP BY?", a: "GROUP BY seskupí řádky podle vybraných sloupců, aby nad skupinami šly použít agregační funkce.", term: "GROUP BY", cat: "Agregace & Seskupování", sub: "aggr_group" },
+            { q: "Co dělá HAVING?", a: "HAVING filtruje už vytvořené skupiny, často podle výsledku agregační funkce.", term: "HAVING", cat: "Agregace & Seskupování", sub: "aggr_group" },
+            { q: "Jaký je rozdíl mezi WHERE a HAVING?", a: "WHERE filtruje jednotlivé řádky před seskupením, HAVING filtruje skupiny po seskupení.", term: "Rozdíl mezi WHERE a HAVING", cat: "Agregace & Seskupování", sub: "aggr_group" },
+            { q: "Co je JOIN?", a: "JOIN spojuje řádky z více tabulek podle zadané vazby nebo podmínky.", term: "JOIN", cat: "Spojování (JOIN) & Množiny", sub: "joins" },
+            { q: "Co je INNER JOIN?", a: "INNER JOIN vrátí jen řádky, které mají shodu v obou spojovaných tabulkách.", term: "INNER JOIN", cat: "Spojování (JOIN) & Množiny", sub: "joins" },
+            { q: "Co je LEFT JOIN?", a: "LEFT JOIN vrátí všechny řádky z levé tabulky a odpovídající shody z pravé; pokud shoda není, doplní NULL.", term: "LEFT JOIN", cat: "Spojování (JOIN) & Množiny", sub: "joins" },
+            { q: "Co je RIGHT JOIN?", a: "RIGHT JOIN vrátí všechny řádky z pravé tabulky a odpovídající shody z levé; pokud shoda není, doplní NULL.", term: "RIGHT JOIN", cat: "Spojování (JOIN) & Množiny", sub: "joins" },
+            { q: "Co je FULL OUTER JOIN?", a: "FULL OUTER JOIN vrátí všechny řádky z obou tabulek; neshody doplní hodnotami NULL.", term: "FULL OUTER JOIN", cat: "Spojování (JOIN) & Množiny", sub: "joins" },
+            { q: "Co je CROSS JOIN?", a: "CROSS JOIN vytvoří kartézský součin, tedy spojí každý řádek první tabulky s každým řádkem druhé tabulky.", term: "CROSS JOIN", cat: "Spojování (JOIN) & Množiny", sub: "joins" },
+            { q: "Co je SELF JOIN?", a: "SELF JOIN je spojení tabulky sama se sebou, typicky pomocí dvou aliasů.", term: "SELF JOIN", cat: "Spojování (JOIN) & Množiny", sub: "joins" },
+            { q: "Kdy použít JOIN místo poddotazu?", a: "JOIN se hodí, když potřebujeme ve výsledku data z více tabulek a chceme přehledně zobrazit související řádky.", term: "JOIN místo poddotazu", cat: "Spojování (JOIN) & Množiny", sub: "joins_vs_sub" },
+            { q: "Co je poddotaz?", a: "Poddotaz je dotaz vnořený uvnitř jiného SQL dotazu.", term: "Poddotaz", cat: "Relační algebra & Poddotazy", sub: "subqueries" },
+            { q: "Co je UNION?", a: "UNION sloučí výsledky dvou kompatibilních dotazů a odstraní duplicitní řádky.", term: "UNION", cat: "Spojování (JOIN) & Množiny", sub: "set_operators" },
+            { q: "Co je UNION ALL?", a: "UNION ALL sloučí výsledky dvou kompatibilních dotazů a duplicity ponechá.", term: "UNION ALL", cat: "Spojování (JOIN) & Množiny", sub: "set_operators" },
+            { q: "Co je INTERSECT?", a: "INTERSECT vrátí průnik, tedy řádky společné pro oba dotazy.", term: "INTERSECT", cat: "Spojování (JOIN) & Množiny", sub: "set_operators" },
+            { q: "Co je MINUS v Oracle?", a: "MINUS vrátí řádky z prvního dotazu, které nejsou ve výsledku druhého dotazu.", term: "MINUS", cat: "Spojování (JOIN) & Množiny", sub: "set_operators" },
+            { q: "Co je selekce v relační algebře?", a: "Selekce vybírá řádky podle podmínky; v SQL jí odpovídá hlavně WHERE.", term: "Selekce", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Co je projekce v relační algebře?", a: "Projekce vybírá sloupce; v SQL jí odpovídá seznam sloupců za SELECT.", term: "Projekce", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Jaký je rozdíl mezi selekcí a projekcí?", a: "Selekce vybírá řádky, projekce vybírá sloupce.", term: "Rozdíl mezi selekcí a projekcí", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Co je kartézský součin?", a: "Kartézský součin je kombinace všech řádků jedné tabulky se všemi řádky druhé tabulky.", term: "Kartézský součin", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Co je DDL?", a: "DDL (Data Definition Language) jsou příkazy pro definici a změnu struktury databáze, například CREATE, ALTER, DROP a TRUNCATE.", term: "DDL", cat: "SQL DDL, DML, TCL & DCL", sub: "sql_families" },
+            { q: "Co je DML?", a: "DML (Data Manipulation Language) jsou příkazy pro práci s daty, například SELECT, INSERT, UPDATE a DELETE.", term: "DML", cat: "SQL DDL, DML, TCL & DCL", sub: "sql_families" },
+            { q: "Co je TCL?", a: "TCL (Transaction Control Language) jsou příkazy pro řízení transakcí, například COMMIT, ROLLBACK a SAVEPOINT.", term: "TCL", cat: "SQL DDL, DML, TCL & DCL", sub: "sql_families" },
+            { q: "Co je DCL?", a: "DCL (Data Control Language) jsou příkazy pro oprávnění, například GRANT a REVOKE.", term: "DCL", cat: "SQL DDL, DML, TCL & DCL", sub: "sql_families" },
+            { q: "Co dělá CREATE TABLE?", a: "CREATE TABLE vytvoří novou tabulku.", term: "CREATE TABLE", cat: "SQL DDL, DML, TCL & DCL", sub: "ddl_cmds" },
+            { q: "Co dělá ALTER TABLE?", a: "ALTER TABLE změní strukturu existující tabulky.", term: "ALTER TABLE", cat: "SQL DDL, DML, TCL & DCL", sub: "ddl_cmds" },
+            { q: "Co dělá příkaz ALTER TABLE, někdy v poznámkách zkracovaný jako AT?", a: "ALTER TABLE mění strukturu existující tabulky, například přidává sloupec, mění datový typ nebo přidává omezení.", term: "ALTER TABLE (AT)", cat: "SQL DDL, DML, TCL & DCL", sub: "ddl_cmds" },
+            { q: "Co dělá DROP TABLE?", a: "DROP TABLE smaže tabulku jako objekt, obvykle včetně jejích dat a definice.", term: "DROP TABLE", cat: "SQL DDL, DML, TCL & DCL", sub: "ddl_cmds" },
+            { q: "Co dělá TRUNCATE TABLE?", a: "TRUNCATE TABLE rychle smaže všechna data v tabulce, ale tabulka jako objekt zůstane.", term: "TRUNCATE TABLE", cat: "SQL DDL, DML, TCL & DCL", sub: "ddl_cmds" },
+            { q: "Co dělá DELETE?", a: "DELETE smaže vybrané řádky z tabulky; bez WHERE smaže všechny řádky.", term: "DELETE", cat: "SQL DDL, DML, TCL & DCL", sub: "dml_cmds" },
+            { q: "Jaký je rozdíl mezi DELETE a TRUNCATE?", a: "DELETE je DML a může mazat vybrané řádky pomocí WHERE, TRUNCATE je DDL a maže celou tabulku rychleji jako strukturální operace.", term: "Rozdíl mezi DELETE a TRUNCATE", cat: "SQL DDL, DML, TCL & DCL", sub: "sql_families" },
+            { q: "Co dělá INSERT?", a: "INSERT vloží nový řádek nebo řádky do tabulky.", term: "INSERT", cat: "SQL DDL, DML, TCL & DCL", sub: "dml_cmds" },
+            { q: "Co dělá UPDATE?", a: "UPDATE změní existující data v řádcích tabulky.", term: "UPDATE", cat: "SQL DDL, DML, TCL & DCL", sub: "dml_cmds" },
+            { q: "Proč je nebezpečný UPDATE bez WHERE?", a: "Protože změní všechny řádky v tabulce.", term: "UPDATE bez WHERE", cat: "SQL DDL, DML, TCL & DCL", sub: "danger_dml" },
+            { q: "Proč je nebezpečný DELETE bez WHERE?", a: "Protože smaže všechny řádky v tabulce.", term: "DELETE bez WHERE", cat: "SQL DDL, DML, TCL & DCL", sub: "danger_dml" },
+            { q: "Co je referenční integrita?", a: "Referenční integrita zajišťuje, že cizí klíč odkazuje na existující řádek v nadřazené tabulce, nebo má povolenou hodnotu NULL.", term: "Referenční integrita", cat: "Integritní omezení & Klíče", sub: "ref_integrity" },
+            { q: "Co znamená ON DELETE CASCADE?", a: "Při smazání rodičovského řádku se automaticky smažou i navázané potomkovské řádky.", term: "ON DELETE CASCADE", cat: "Integritní omezení & Klíče", sub: "ref_integrity" },
+            { q: "Co znamená ON DELETE SET NULL?", a: "Při smazání rodičovského řádku se cizí klíč v potomkovských řádcích nastaví na NULL.", term: "ON DELETE SET NULL", cat: "Integritní omezení & Klíče", sub: "ref_integrity" },
+            { q: "Co je sekvence v Oracle?", a: "Sekvence je databázový objekt pro generování unikátních čísel, často používaný pro primární klíče.", term: "Sekvence", cat: "PL/SQL (Procedurální SQL)", sub: "db_objects" },
+            { q: "Co je synonymum v Oracle?", a: "Synonymum je alternativní název pro databázový objekt, například tabulku nebo pohled.", term: "Synonymum", cat: "PL/SQL (Procedurální SQL)", sub: "db_objects" },
+            { q: "Co je transakce?", a: "Transakce je logický celek operací, který se má provést celý, nebo se má celý vrátit zpět.", term: "Transakce", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co dělá COMMIT?", a: "COMMIT trvale uloží změny provedené v transakci.", term: "COMMIT", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co dělá ROLLBACK?", a: "ROLLBACK vrátí neuložené změny v transakci zpět.", term: "ROLLBACK", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co je SAVEPOINT?", a: "SAVEPOINT je uložený bod v transakci, ke kterému lze vrátit část změn.", term: "SAVEPOINT", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co je ACID?", a: "ACID jsou vlastnosti transakcí: Atomicita, Konzistence, Izolace a Trvalost.", term: "ACID", cat: "SQL DDL, DML, TCL & DCL", sub: "acid" },
+            { q: "Co znamená atomicita?", a: "Atomicita znamená, že transakce je nedělitelná; buď proběhne celá, nebo vůbec.", term: "Atomicita", cat: "SQL DDL, DML, TCL & DCL", sub: "acid" },
+            { q: "Co znamená konzistence v ACID?", a: "Konzistence znamená, že data po transakci musí splňovat pravidla, omezení a integritu databáze.", term: "Konzistence", cat: "SQL DDL, DML, TCL & DCL", sub: "acid" },
+            { q: "Co znamená izolace v ACID?", a: "Izolace znamená, že současně běžící transakce se vzájemně neruší tak, aby vznikl nekonzistentní výsledek.", term: "Izolace", cat: "SQL DDL, DML, TCL & DCL", sub: "acid" },
+            { q: "Co znamená trvalost v ACID?", a: "Trvalost znamená, že potvrzené změny přežijí i výpadek systému.", term: "Trvalost", cat: "SQL DDL, DML, TCL & DCL", sub: "acid" },
+            { q: "Co je deadlock?", a: "Deadlock je stav, kdy se dvě nebo více transakcí vzájemně blokují a každá čeká na zdroj držený jinou transakcí.", term: "Deadlock", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co je view neboli pohled?", a: "Pohled je virtuální tabulka definovaná SQL dotazem.", term: "Pohled", cat: "PL/SQL (Procedurální SQL)", sub: "db_objects" },
+            { q: "Proč používat view?", a: "View se používá pro zjednodušení složitých dotazů, opakované použití logiky a omezení přístupu k datům.", term: "View", cat: "PL/SQL (Procedurální SQL)", sub: "db_objects" },
+            { q: "Může view obsahovat JOIN?", a: "Ano, pohled může být postaven i nad více tabulkami a může obsahovat JOIN.", term: "View s JOINem", cat: "PL/SQL (Procedurální SQL)", sub: "db_objects" },
+            { q: "Co je materialized view?", a: "Materialized view je pohled, který fyzicky ukládá výsledek dotazu a podle nastavení se obnovuje.", term: "Materialized view", cat: "PL/SQL (Procedurální SQL)", sub: "db_objects" },
+            { q: "Co je trigger?", a: "Trigger je databázový kód, který se automaticky spustí při určité události, například INSERT, UPDATE nebo DELETE.", term: "Trigger", cat: "PL/SQL (Procedurální SQL)", sub: "triggers" },
+            { q: "K čemu je trigger prakticky dobrý?", a: "Trigger se hodí například pro audit změn, kontrolu pravil nebo automatické doplnění hodnot.", term: "praktické užití triggeru", cat: "PL/SQL (Procedurální SQL)", sub: "triggers" },
+            { q: "Co je databázová funkce?", a: "Databázová funkce je uložený program, který vrací hodnotu.", term: "Databázová funkce", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Jaký je rozdíl mezi funkcí a procedurou?", a: "Funkce vrací hodnotu a lze ji často použít ve výrazech, procedura slouží hlavně k provedení akce a hodnotu vracet nemusí.", term: "rozdíl mezi funkcí a procedurou", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co je balíček (package) v Oracle?", a: "Package je kontejner, který sdružuje související procedury, funkce, typy, proměnné a konstanty.", term: "Package", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co dělá NVL v Oracle?", a: "NVL nahradí hodnotu NULL zadanou náhradní hodnotou.", term: "NVL", cat: "SQL DQL (Výběr dat)", sub: "null_handling" },
+            { q: "Co dělá COALESCE?", a: "COALESCE vrátí první nenulovou hodnotu ze zadaného seznamu výrazů.", term: "COALESCE", cat: "SQL DQL (Výběr dat)", sub: "null_handling" },
+            { q: "Co dělá LISTAGG?", a: "LISTAGG spojí více hodnot ze skupiny do jednoho textového řetězce, typicky odděleného čárkou.", term: "LISTAGG", cat: "SQL DQL (Výběr dat)", sub: "aggr_funcs" },
+            { q: "Kde se LISTAGG používá prakticky?", a: "LISTAGG se používá, když chceme vypsat více hodnot z více řádků do jednoho pole výsledku.", term: "praktické užití LISTAGG", cat: "SQL DQL (Výběr dat)", sub: "aggr_funcs" },
+            { q: "Co je ERD diagram?", a: "ERD je diagram entit a vztahů, který popisuje strukturu databáze.", term: "ERD", cat: "ERD Návrh & Normalizace", sub: "erd_concepts" },
+            { q: "Co je entita v ERD?", a: "Entita je objekt nebo pojem, o kterém ukládáme data, například student.", term: "Entita", cat: "ERD Návrh & Normalizace", sub: "erd_concepts" },
+            { q: "Co je atribut v ERD?", a: "Atribut je vlastnost entity, například email studenta.", term: "Atribut", cat: "ERD Návrh & Normalizace", sub: "erd_concepts" },
+            { q: "Co je vztah v ERD?", a: "Vztah popisuje vazbu mezi entitami.", term: "Vztah", cat: "ERD Návrh & Normalizace", sub: "erd_concepts" },
+            { q: "Co znamená kardinalita 1:1?", a: "Jeden záznam entity A odpovídá nejvýše jednomu záznamu entity B a naopak.", term: "Kardinalita 1:1", cat: "ERD Návrh & Normalizace", sub: "cardinality" },
+            { q: "Co znamená kardinalita 1:N?", a: "Jeden záznam entity A může souviset s více záznamy entity B, ale jeden záznam B patří nejvýše jednomu A.", term: "Kardinalita 1:N", cat: "ERD Návrh & Normalizace", sub: "cardinality" },
+            { q: "Co znamená kardinalita M:N?", a: "Více záznamů entity A může souviset s více záznamy entity B.", term: "Kardinalita M:N", cat: "ERD Návrh & Normalizace", sub: "cardinality" },
+            { q: "Jak se převádí M:N do relační databáze?", a: "Vztah M:N se převádí pomocí spojovací tabulky, která obsahuje cizí klíče na obě původní tabulky.", term: "Převod M:N", cat: "ERD Návrh & Normalizace", sub: "cardinality" },
+            { q: "Jaká jsou 4 základní pravidla pro ERD diagram?", a: "Každá entita má primární klíč, vztahy mají správnou kardinalitu, M:N se řeší spojovací entitou a atribut patří tam, kde logicky vzniká.", term: "4 pravidla ERD", cat: "ERD Návrh & Normalizace", sub: "erd_concepts" },
+            { q: "Co je normalizace?", a: "Normalizace je úprava datového modelu tak, aby se snížila duplicita dat a omezily chyby při vkládání, změnách a mazání.", term: "Normalizace", cat: "ERD Návrh & Normalizace", sub: "normal_forms" },
+            { q: "Co řeší 1. normální forma?", a: "1. normální forma říká, že v jedné buňce má být jedna atomická hodnota, ne seznam hodnot.", term: "1. normální forma", cat: "ERD Návrh & Normalizace", sub: "normal_forms" },
+            { q: "Co řeší 2. normální forma?", a: "2. normální forma říká, že neklíčové atributy musí záviset na celém složeném klíči, ne jen na jeho části.", term: "2. normální forma", cat: "ERD Návrh & Normalizace", sub: "normal_forms" },
+            { q: "Co řeší 3. normální forma?", a: "3. normální forma říká, že neklíčové atributy nemají záviset na jiných neklíčových atributech.", term: "3. normální forma", cat: "ERD Návrh & Normalizace", sub: "normal_forms" },
+            { q: "Co je NoSQL databáze?", a: "NoSQL databáze je nerelační databáze, často orientovaná na dokumenty, klíč-hodnota, grafy nebo široké sloupce.", term: "NoSQL databáze", cat: "Výkon, Indexy & Bezpečnost", sub: "nosql" },
+            { q: "Kdy se hodí SQL databáze oproti NoSQL?", a: "SQL databáze se hodí, když potřebujeme pevné schéma, relace, transakce, integritu a silnou konzistenci.", term: "použití SQL", cat: "Výkon, Indexy & Bezpečnost", sub: "nosql" },
+            { q: "Kdy se hodí NoSQL oproti SQL?", a: "NoSQL se hodí, když potřebujeme vysokou škálovatelnost, flexibilní schéma nebo velmi rychlou práci s velkými objemy dat.", term: "použití NoSQL", cat: "Výkon, Indexy & Bezpečnost", sub: "nosql" },
+            { q: "Co je relační algebra?", a: "Relační algebra je teoretický jazyk pro práci s relacemi, tedy tabulkami; popisuje operace jako selekce, projekce, spojení, sjednocení a rozdíl.", term: "Relační algebra", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Jak se značí selekce v relační algebře?", a: "Selekce se často značí řeckým písmenem sigma (σ) a vybírá řádky splňující podmínku.", term: "Značení selekce", cat: "Relační algebra & Poddotazy", sub: "rel_algebra_sym" },
+            { q: "Jak se značí projekce v relační algebře?", a: "Projekce se často značí řeckým písmenem pí (π) a vybírá požadované sloupce.", term: "Značení projekce", cat: "Relační algebra & Poddotazy", sub: "rel_algebra_sym" },
+            { q: "Co je přejmenování v relační algebře?", a: "Přejmenování mění název relace nebo atributu, aby se s nimi lépe pracovalo, například při self joinu.", term: "Přejmenování", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Co je theta join?", a: "Theta join je spojení dvou relací podle obecné podmínky, například A.cena > B.limit.", term: "Theta join", cat: "Relační algebra & Poddotazy", sub: "rel_algebra_joins" },
+            { q: "Co je equi join?", a: "Equi join je spojení, kde je podmínka založená na rovnosti hodnot, například student.trida_id = trida.id.", term: "Equi join", cat: "Relační algebra & Poddotazy", sub: "rel_algebra_joins" },
+            { q: "Co je natural join?", a: "Natural join automaticky spojuje tabulky podle stejně pojmenovaných sloupců; v praxi může být nebezpečný, protože závisí na názvech sloupců.", term: "Natural join", cat: "Relační algebra & Poddotazy", sub: "rel_algebra_joins" },
+            { q: "Co je rozdíl relací v relační algebře?", a: "Rozdíl vrátí řádky, které jsou v první relaci, ale nejsou ve druhé relaci.", term: "Rozdíl relací", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Co je sjednocení relací v relační algebře?", a: "Sjednocení vrátí řádky z obou relací a typicky odstraní duplicity.", term: "Sjednocení relací", cat: "Relační algebra & Poddotazy", sub: "rel_algebra" },
+            { q: "Co musí platit pro UNION, INTERSECT a MINUS?", a: "Dotazy musí mít stejný počet sloupců a kompatibilní datové typy ve stejném pořadí.", term: "pravidla pro množinové operátory", cat: "Spojování (JOIN) & Množiny", sub: "set_operators" },
+            { q: "Co je integritní omezení?", a: "Integritní omezení je pravidlo, které hlídá správnost dat, například PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE nebo CHECK.", term: "Integritní omezení", cat: "Integritní omezení & Klíče", sub: "integrity_types" },
+            { q: "Co je doménová integrita?", a: "Doménová integrita zajišťuje, že hodnoty ve sloupci odpovídají povolenému typu a rozsahu hodnot.", term: "Doménová integrita", cat: "Integritní omezení & Klíče", sub: "integrity_types" },
+            { q: "Co je entitní integrita?", a: "Entitní integrita zajišťuje, že každý řádek tabulky je jednoznačně identifikovatelný, typicky pomocí primárního klíče.", term: "Entitní integrita", cat: "Integritní omezení & Klíče", sub: "integrity_types" },
+            { q: "Co je složený primární klíč?", a: "Složený primární klíč je primární klíč tvořený více sloupci dohromady.", term: "Složený primární klíč", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co je kandidátní klíč?", a: "Kandidátní klíč je minimální sada sloupců, která dokáže jednoznačně identificarovat řádek; jeden z kandidátních klíčů se zvolí jako primární.", term: "Kandidátní klíč", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co je alternativní klíč?", a: "Alternativní klíč je kandidátní klíč, který nebyl vybrán jako primární klíč.", term: "Alternativní klíč", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co je umělý neboli surrogate klíč?", a: "Surrogate klíč je technický klíč bez věcného významu, například automaticky generované ID.", term: "Surrogate klíč", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co je přirozený klíč?", a: "Přirozený klíč je klíč odvozený z reálných dat, například rodné číslo nebo email, pokud je vhodný a stabilní.", term: "Přirozený klíč", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Jaký je rozdíl mezi primárním a unikátním klíčem?", a: "Primární klíč jednoznačně identifikuje řádek a nesmí být NULL; unikátní klíč také hlídá jedinečnost, ale podle databáze může připouštět NULL.", term: "rozdíl mezi primárním a unikátním klíčem", cat: "Integritní omezení & Klíče", sub: "keys" },
+            { q: "Co je datový typ?", a: "Datový typ určuje, jaké hodnoty lze do sloupce uložit, například číslo, text, datum nebo čas.", term: "Datový typ", cat: "Základy & Pojmy", sub: "structure" },
+            { q: "Jaký je rozdíl mezi CHAR a VARCHAR2 v Oracle?", a: "CHAR má pevnou délku a doplňuje se mezerami, VARCHAR2 má proměnnou délku podle skutečně uloženého textu.", term: "rozdíl mezi CHAR a VARCHAR2", cat: "PL/SQL (Procedurální SQL)", sub: "pl_datatypes" },
+            { q: "Co je NUMBER v Oracle?", a: "NUMBER je datový typ pro celá i desetinná čísla s volitelnou přesností a měřítkem.", term: "NUMBER", cat: "PL/SQL (Procedurální SQL)", sub: "pl_datatypes" },
+            { q: "Co je DATE v Oracle?", a: "DATE ukládá datum i čas s přesností na sekundy.", term: "DATE", cat: "PL/SQL (Procedurální SQL)", sub: "pl_datatypes" },
+            { q: "Co je TIMESTAMP v Oracle?", a: "TIMESTAMP ukládá datum a čas s vyšší přesností než DATE, včetně zlomků sekundy.", term: "TIMESTAMP", cat: "PL/SQL (Procedurální SQL)", sub: "pl_datatypes" },
+            { q: "Co je dual tabulka v Oracle?", a: "DUAL je speciální jednořádková tabulka často používaná pro výpočty nebo volání funkcí bez potřeby vlastní tabulky.", term: "DUAL tabulka", cat: "PL/SQL (Procedurální SQL)", sub: "db_objects" },
+            { q: "Co je PL/SQL?", a: "PL/SQL je procedurální rozšíření SQL v Oracle, které umožňuje psát proměnné, podmínky, cykly, procedury, funkce, triggery a balíčky.", term: "PL/SQL", cat: "PL/SQL (Procedurální SQL)", sub: "pl_base" },
+            { q: "Jaký je základní blok PL/SQL?", a: "Základní blok má části DECLARE, BEGIN, EXCEPTION a END; povinná je hlavně část BEGIN až END.", term: "Základní blok PL/SQL", cat: "PL/SQL (Procedurální SQL)", sub: "pl_base" },
+            { q: "K čemu slouží DECLARE v PL/SQL?", a: "DECLARE slouží k deklaraci proměnných, konstant, kurzorů a dalších prvků před spuštěním kódu.", term: "DECLARE", cat: "PL/SQL (Procedurální SQL)", sub: "pl_base" },
+            { q: "K čemu slouží BEGIN v PL/SQL?", a: "BEGIN označuje začátek výkonné části bloku, kde jsou příkazy, které se mají provést.", term: "BEGIN", cat: "PL/SQL (Procedurální SQL)", sub: "pl_base" },
+            { q: "K čemu slouží EXCEPTION v PL/SQL?", a: "EXCEPTION slouží k ošetření chyb, které nastanou při běhu PL/SQL bloku.", term: "EXCEPTION", cat: "PL/SQL (Procedurální SQL)", sub: "pl_base" },
+            { q: "K čemu slouží END v PL/SQL?", a: "END ukončuje PL/SQL blok, proceduru, funkci, trigger nebo package body.", term: "END", cat: "PL/SQL (Procedurální SQL)", sub: "pl_base" },
+            { q: "Co je proměnná v PL/SQL?", a: "Proměnná je pojmenované místo v paměti, do kterého lze uložit hodnotu a dále s ní pracovat.", term: "Proměnná v PL/SQL", cat: "PL/SQL (Procedurální SQL)", sub: "pl_variables" },
+            { q: "Co je konstanta v PL/SQL?", a: "Konstanta je pojmenovaná hodnota, kterou po inicializaci nelze změnit.", term: "Konstanta v PL/SQL", cat: "PL/SQL (Procedurální SQL)", sub: "pl_variables" },
+            { q: "Co znamená %TYPE v PL/SQL?", a: "%TYPE odvodí datový typ proměnné podle sloupce tabulky nebo jiné proměnné.", term: "%TYPE", cat: "PL/SQL (Procedurální SQL)", sub: "pl_variables" },
+            { q: "Co znamená %ROWTYPE v PL/SQL?", a: "%ROWTYPE vytvoří proměnnou odpovídající celému řádku tabulky nebo kurzoru.", term: "%ROWTYPE", cat: "PL/SQL (Procedurální SQL)", sub: "pl_variables" },
+            { q: "Co je SELECT INTO v PL/SQL?", a: "SELECT INTO načte hodnoty z dotazu do PL/SQL proměnných; dotaz by měl vrátit právě jeden řádek.", term: "SELECT INTO", cat: "PL/SQL (Procedurální SQL)", sub: "pl_queries" },
+            { q: "Co se stane, když SELECT INTO nevrátí žádný řádek?", a: "V PL/SQL vznikne výjimka NO_DATA_FOUND.", term: "SELECT INTO bez řádku", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co se stane, když SELECT INTO vrátí více řádků?", a: "V PL/SQL vznikne výjimka TOO_MANY_ROWS.", term: "SELECT INTO s více řádky", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co je IF v PL/SQL?", a: "IF je podmíněný příkaz, který provede kód jen při splnění zadané podmínky.", term: "IF", cat: "PL/SQL (Procedurální SQL)", sub: "pl_flow" },
+            { q: "Co je CASE v PL/SQL nebo SQL?", a: "CASE je konstrukce pro větvení logiky podle podmínek nebo hodnot.", term: "CASE", cat: "PL/SQL (Procedurální SQL)", sub: "pl_flow" },
+            { q: "Jaké typy cyklů existují v PL/SQL?", a: "Běžně se používá LOOP, WHILE LOOP a FOR LOOP.", term: "Cykly", cat: "PL/SQL (Procedurální SQL)", sub: "pl_flow" },
+            { q: "Co je kurzor v PL/SQL?", a: "Kurzor je ukazatel na výsledek dotazu, který umožňuje zpracovávat řádky postupně.", term: "Kurzor", cat: "PL/SQL (Procedurální SQL)", sub: "cursors" },
+            { q: "Jaký je rozdíl mezi implicitním a explicitním kurzorem?", a: "Implicitní kurzor vytváří Oracle automaticky pro jednoduché SQL příkazy, explicitní kurzor definuje programátor.", term: "implicitní vs explicitní kurzor", cat: "PL/SQL (Procedurální SQL)", sub: "cursors" },
+            { q: "Co je cursor FOR loop?", a: "Cursor FOR loop automaticky otevře kurzor, postupně projde jeho řádky a na konci ho zavře.", term: "Cursor FOR loop", cat: "PL/SQL (Procedurální SQL)", sub: "cursors" },
+            { q: "Co je výjimka v PL/SQL?", a: "Výjimka je chyba nebo mimořádná situace při běhu programu, kterou lze ošetřit v části EXCEPTION.", term: "Výjimka", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co je NO_DATA_FOUND?", a: "NO_DATA_FOUND je výjimka, která typicky vznikne, když SELECT INTO nenajde žádný řádek.", term: "NO_DATA_FOUND", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co je TOO_MANY_ROWS?", a: "TOO_MANY_ROWS je výjimka, která vznikne, když SELECT INTO vrátí více než jeden řádek.", term: "TOO_MANY_ROWS", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co je OTHERS v části EXCEPTION?", a: "OTHERS zachytí všechny výjimky, které nebyly ošetřeny konkrétnějším handlerem.", term: "OTHERS", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co dělá RAISE v PL/SQL?", a: "RAISE vyvolá výjimku ručně nebo znovu vyhodí právě zachycenou výjimku.", term: "RAISE", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co dělá RAISE_APPLICATION_ERROR?", a: "RAISE_APPLICATION_ERROR umožňuje vyvolat vlastní aplikační chybu s vlastním číslem a zprávou.", term: "RAISE_APPLICATION_ERROR", cat: "PL/SQL (Procedurální SQL)", sub: "pl_exceptions" },
+            { q: "Co je uložená procedura?", a: "Uložená procedura je pojmenovaný PL/SQL program uložený v databázi, který provádí určitou akci.", term: "Uložená procedura", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co je uložená funkce?", a: "Uložená funkce je pojmenovaný PL/SQL program uložený v databázi, který vrací hodnotu.", term: "Uložená funkce", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Jaké režimy parametrů existují v PL/SQL?", a: "Parametry mohou být IN pro vstup, OUT pro výstup a IN OUT pro vstup i výstup.", term: "režimy parametrů", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co znamená IN parametr?", a: "IN parametr předává hodnotu do procedury nebo funkce a uvnitř se běžně nemá měnit jako výstup.", term: "IN parametr", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co znamená OUT parametr?", a: "OUT parametr slouží k vrácení hodnoty z procedury ven volajícímu kódu.", term: "OUT parametr", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co znamená IN OUT parametr?", a: "IN OUT parametr předá hodnotu dovnitř a po změně ji vrátí zpět ven.", term: "IN OUT parametr", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co je package specification?", a: "Package specification je veřejná hlavička balíčku, kde se definují prvky dostupné zvenčí.", term: "Package specification", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Co je package body?", a: "Package body obsahuje implementaci procedur a funkcí deklarovaných ve specifikaci a může obsahovat i soukromé prvky.", term: "Package body", cat: "PL/SQL (Procedurální SQL)", sub: "pl_routines" },
+            { q: "Jaký je rozdíl mezi řádkovým a příkazovým triggerem?", a: "Řádkový trigger se spustí pro každý ovlivněný řádek, příkazový trigger se spustí jednou pro celý SQL příkaz.", term: "řádkový vs příkazový trigger", cat: "PL/SQL (Procedurální SQL)", sub: "triggers" },
+            { q: "Co znamená BEFORE trigger?", a: "BEFORE trigger se spustí před provedením dané události, například před vložením řádku.", term: "BEFORE trigger", cat: "PL/SQL (Procedurální SQL)", sub: "triggers" },
+            { q: "Co znamená AFTER trigger?", a: "AFTER trigger se spustí po provedení dané události, například po aktualizaci řádku.", term: "AFTER trigger", cat: "PL/SQL (Procedurální SQL)", sub: "triggers" },
+            { q: "Co znamenají :NEW a :OLD v triggeru?", a: ":NEW obsahuje nové hodnoty řádku, :OLD obsahuje původní hodnoty řádku.", term: ":NEW a :OLD", cat: "PL/SQL (Procedurální SQL)", sub: "triggers" },
+            { q: "Co je mutating table chyba v Oracle?", a: "Mutating table chyba nastane, když řádkový trigger nevhodně čte nebo mění stejnou tabulku, která trigger právě spustila.", term: "mutating table chyba", cat: "PL/SQL (Procedurální SQL)", sub: "triggers" },
+            { q: "Co je dynamické SQL?", a: "Dynamické SQL je SQL příkaz sestavený jako text za běhu programu, například pomocí EXECUTE IMMEDIATE.", term: "Dynamické SQL", cat: "PL/SQL (Procedurální SQL)", sub: "dynamic_sql" },
+            { q: "Co dělá EXECUTE IMMEDIATE v PL/SQL?", a: "EXECUTE IMMEDIATE spustí dynamicky sestavený SQL nebo PL/SQL příkaz.", term: "EXECUTE IMMEDIATE", cat: "PL/SQL (Procedurální SQL)", sub: "dynamic_sql" },
+            { q: "Co je SQL injection?", a: "SQL injection je útok, kdy útočník vloží do vstupu vlastní SQL kód; brání se mu například bind proměnnými a validací vstupů.", term: "SQL injection", cat: "Výkon, Indexy & Bezpečnost", sub: "security" },
+            { q: "Co jsou bind proměnné?", a: "Bind proměnné jsou zástupné parametry v SQL, které oddělují data od textu dotazu a zlepšují bezpečnost i výkon.", term: "Bind proměnné", cat: "Výkon, Indexy & Bezpečnost", sub: "security" },
+            { q: "Co je execution plan?", a: "Execution plan je plán, podle kterého databáze provede SQL dotaz, například jaké indexy nebo join metody použije.", term: "Execution plan", cat: "Výkon, Indexy & Bezpečnost", sub: "perf_concepts" },
+            { q: "Co je optimizer?", a: "Optimizer je část databáze, která vybírá efektivní způsob provedení SQL dotazu.", term: "Optimizer", cat: "Výkon, Indexy & Bezpečnost", sub: "perf_concepts" },
+            { q: "Co jsou statistiky databáze?", a: "Statistiky popisují data v tabulkách a indexech a pomáhají optimalizátoru vybrat vhodný plán dotazu.", term: "Statistiky", cat: "Výkon, Indexy & Bezpečnost", sub: "perf_concepts" },
+            { q: "Co je sekvenční/full table scan?", a: "Full table scan znamená, že databáze čte celou tabulku, protože je to podle plánu vhodné nebo není použitelný index.", term: "Full table scan", cat: "Výkon, Indexy & Bezpečnost", sub: "perf_concepts" },
+            { q: "Co je rollback segment nebo undo v Oracle?", a: "Undo uchovává předchozí verze změněných dat, aby šlo provést rollback a zajistit konzistentní čtení.", term: "Undo", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co je redo log v Oracle?", a: "Redo log zaznamenává změny tak, aby bylo možné obnovit potvrzené transakce po výpadku.", term: "Redo log", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co je konzistentní čtení?", a: "Konzistentní čtení znamená, že dotaz vidí data v konzistentním stavu k určitému okamžiku, i když jiná transakce mezitím data mění.", term: "Konzistentní čtení", cat: "SQL DDL, DML, TCL & DCL", sub: "transactions" },
+            { q: "Co je izolace READ COMMITTED?", a: "READ COMMITTED znamená, že transakce vidí jen změny, které už jiné transakce potvrdily commitem.", term: "READ COMMITTED", cat: "SQL DDL, DML, TCL & DCL", sub: "acid" },
+            { q: "Co je normalizační anomálie?", a: "Anomálie je problém způsobený špatnou strukturou dat, například opakování údajů, potíže při vložení, změně nebo mazání.", term: "normalizační anomálie", cat: "ERD Návrh & Normalizace", sub: "normal_forms" },
+            { q: "Co je denormalizace?", a: "Denormalizace je záměrné porušení normalizace kvůli výkonu nebo jednodušším dotazům, obvykle za cenu duplicity.", term: "Denormalizace", cat: "ERD Návrh & Normalizace", sub: "normal_forms" },
+            { q: "Co je OLTP?", a: "OLTP je typ systému zaměřený na rychlé transakční operace, například objednávky, platby nebo evidence záznamů.", term: "OLTP", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Co je OLAP?", a: "OLAP je typ systému zaměřený na analytické dotazy, agregace a reporting nad větším množstvím dat.", term: "OLAP", cat: "Základy & Pojmy", sub: "concepts" },
+            { q: "Co je datový sklad?", a: "Datový sklad je databázové prostředí určené pro analytiku a reporting, často sjednocující data z více systémů.", term: "Datový sklad", cat: "Základy & Pojmy", sub: "concepts" }
+        ];
+
+        // Unique categories list helper
+        const CATEGORIES = [...new Set(QUESTIONS_DATA.map(q => q.cat))];
+
+        // State variables
+        let testQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = { correct: 0, wrong: 0 };
+        let userAnswers = [];
+        let isAnswered = false;
+        let gameMode = "practice";
+        let activeTab = "test"; // 'test' or 'vocab'
+
+        // DOM caching
+        const tabTestBtn = document.getElementById('tabTestBtn');
+        const tabVocabBtn = document.getElementById('tabVocabBtn');
+        const testSection = document.getElementById('testSection');
+        const vocabSection = document.getElementById('vocabSection');
+        
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const gameplayScreen = document.getElementById('gameplayScreen');
+        const resultsScreen = document.getElementById('resultsScreen');
+        
+        const startBtn = document.getElementById('startBtn');
+        const retryMistakesBtn = document.getElementById('retryMistakesBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const quitBtn = document.getElementById('quitBtn');
+        
+        const questionCounter = document.getElementById('questionCounter');
+        const questionCategory = document.getElementById('questionCategory');
+        const scoreCorrect = document.getElementById('scoreCorrect');
+        const scoreWrong = document.getElementById('scoreWrong');
+        const progressBar = document.getElementById('progressBar');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        
+        const feedbackPanel = document.getElementById('feedbackPanel');
+        const feedbackIcon = document.getElementById('feedbackIcon');
+        const feedbackTitle = document.getElementById('feedbackTitle');
+        const feedbackExplanation = document.getElementById('feedbackExplanation');
+        
+        const finalScoreText = document.getElementById('finalScoreText');
+        const finalPercentText = document.getElementById('finalPercentText');
+        const finalVerdictText = document.getElementById('finalVerdictText');
+        const mistakesReviewContainer = document.getElementById('mistakesReviewContainer');
+        const mistakesList = document.getElementById('mistakesList');
+        
+        const categoryCheckboxesContainer = document.getElementById('categoryCheckboxes');
+        const questionsCountSelect = document.getElementById('questionsCountSelect');
+        const shuffleQuestions = document.getElementById('shuffleQuestions');
+        
+        const vocabSearch = document.getElementById('vocabSearch');
+        const vocabCatFilter = document.getElementById('vocabCatFilter');
+        const vocabListContainer = document.getElementById('vocabListContainer');
+        const vocabTotalCount = document.getElementById('vocabTotalCount');
+
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        // Dark/Light Theme initialization
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        }
+        themeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+
+        // Tab selection logic
+        tabTestBtn.addEventListener('click', () => switchTab('test'));
+        tabVocabBtn.addEventListener('click', () => switchTab('vocab'));
+
+        function switchTab(tab) {
+            activeTab = tab;
+            if (tab === 'test') {
+                tabTestBtn.className = "px-4 py-2 text-sm font-semibold rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-300";
+                tabVocabBtn.className = "px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800";
+                testSection.classList.remove('hidden');
+                vocabSection.classList.add('hidden');
+            } else {
+                tabVocabBtn.className = "px-4 py-2 text-sm font-semibold rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-300";
+                tabTestBtn.className = "px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800";
+                vocabSection.classList.remove('hidden');
+                testSection.classList.add('hidden');
+                initVocab();
+            }
+        }
+
+        // Initialize setup screen UI components dynamically
+        function initSetupScreen() {
+            // Build category filters checkboxes for test
+            categoryCheckboxesContainer.innerHTML = '';
+            CATEGORIES.forEach((cat, idx) => {
+                const wrapper = document.createElement('label');
+                wrapper.className = "flex items-center space-x-3 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 cursor-pointer select-none text-sm transition";
+                wrapper.innerHTML = `
+                    <input type="checkbox" checked value="${cat}" class="cat-checkbox rounded text-brand-600 focus:ring-brand-500 h-4 w-4">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">${cat}</span>
+                `;
+                categoryCheckboxesContainer.appendChild(wrapper);
+            });
+
+            // Populate vocabulary categories selector
+            vocabCatFilter.innerHTML = '<option value="all">Všechny kategorie</option>';
+            CATEGORIES.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                vocabCatFilter.appendChild(opt);
+            });
+        }
+
+        // Fisher-Yates Shuffle helper
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // Regex escaping for safe string matching
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // --- OPTION GENERATION ALGORITHM ---
+        // Dynamically creates extremely plausible and grammatically correct distractors
+        function getTrickyOptions(currentQA, allQA, shuffleOn) {
+            const correctText = currentQA.a;
+            
+            // Step 1: Find related items in the same sub-category to match structure perfectly
+            let pool = allQA.filter(item => item.sub === currentQA.sub && item.q !== currentQA.q);
+            
+            // If sub-category doesn't have enough, pool from same general category
+            if (pool.length < 5) {
+                pool = allQA.filter(item => item.cat === currentQA.cat && item.q !== currentQA.q);
+            }
+            
+            // If still low, use any questions from other categories
+            if (pool.length < 5) {
+                pool = allQA.filter(item => item.q !== currentQA.q);
+            }
+
+            // Shuffle pool to pick random ones
+            let relCandidates = shuffleArray([...pool]);
+            const distractors = [];
+
+            for (let cand of relCandidates) {
+                if (distractors.length >= 3) break;
+
+                let relText = cand.a;
+                let relTerm = cand.term;
+                let currentTerm = currentQA.term;
+
+                // Substitution Logic: Replace subject of another term with our current term
+                // E.g. "Primary key is..." -> "Foreign key is..."
+                if (relText.includes(relTerm)) {
+                    let newText = relText.replace(new RegExp(escapeRegExp(relTerm), 'i'), currentTerm);
+                    newText = newText.replace(new RegExp(escapeRegExp(relTerm.toLowerCase()), 'g'), currentTerm.toLowerCase());
+                    
+                    if (newText !== correctText && !distractors.includes(newText)) {
+                        distractors.push(newText);
+                    }
+                } else {
+                    // Direct Definition Swap: If subject substitution isn't possible, use actual definition of the related term
+                    // Since it has the same sentence structure/syntax, it acts as a very logical distractor
+                    let firstWord = relText.split(' ')[0];
+                    if (firstWord.toLowerCase().includes(relTerm.split(' ')[0].toLowerCase())) {
+                        let newText = relText.replace(new RegExp(escapeRegExp(firstWord), 'i'), currentQA.q.split(' ')[2] || currentTerm);
+                        if (newText !== correctText && !distractors.includes(newText)) {
+                            distractors.push(newText);
+                        }
+                    } else {
+                        if (relText !== correctText && !distractors.includes(relText)) {
+                            distractors.push(relText);
+                        }
+                    }
+                }
+            }
+
+            // Fallback safety to fill empty slots
+            while (distractors.length < 3) {
+                let fallbackCand = allQA[Math.floor(Math.random() * allQA.length)];
+                if (fallbackCand.a !== correctText && !distractors.includes(fallbackCand.a)) {
+                    distractors.push(fallbackCand.a);
+                }
+            }
+
+            // Mix correct answer with generated distractors
+            const options = [
+                { text: correctText, isCorrect: true },
+                ...distractors.map(text => ({ text: text, isCorrect: false }))
+            ];
+
+            return shuffleOn ? shuffleArray(options) : options;
+        }
+
+        // --- GAMEPLAY LOGIC ---
+        startBtn.addEventListener('click', () => {
+            const selectedMode = document.querySelector('input[name="gameMode"]:checked').value;
+            gameMode = selectedMode;
+            
+            const shouldShuffle = shuffleQuestions.checked;
+            
+            // Find selected categories
+            const checkedBoxes = document.querySelectorAll('.cat-checkbox:checked');
+            const selectedCats = Array.from(checkedBoxes).map(cb => cb.value);
+
+            if (selectedCats.length === 0) {
+                // Custom modal UI notification instead of browser alert
+                showNotification("Chyba výběru", "Zaškrtni prosím aspoň jednu kategorii k otestování.");
+                return;
+            }
+
+            // Filter questions by categories selected
+            let filteredQuestions = QUESTIONS_DATA.filter(q => selectedCats.includes(q.cat));
+
+            // Select specified size of test
+            let countVal = questionsCountSelect.value;
+            let questionsCount = countVal === 'all' ? filteredQuestions.length : parseInt(countVal);
+            
+            if (shouldShuffle) {
+                shuffleArray(filteredQuestions);
+            }
+
+            testQuestions = filteredQuestions.slice(0, Math.min(questionsCount, filteredQuestions.length));
+            
+            // Guard if empty pool
+            if (testQuestions.length === 0) {
+                showNotification("Prázdný test", "V této kategorii se nenachází žádné otázky.");
+                return;
+            }
+
+            startTest();
+        });
+
+        function startTest() {
+            currentQuestionIndex = 0;
+            score = { correct: 0, wrong: 0 };
+            userAnswers = [];
+            isAnswered = false;
+            
+            scoreCorrect.innerText = "0";
+            scoreWrong.innerText = "0";
+            
+            welcomeScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            gameplayScreen.classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            nextBtn.classList.add('hidden');
+            feedbackPanel.classList.add('hidden');
+            
+            const currentQA = testQuestions[currentQuestionIndex];
+            
+            // UI Counter and Progress updates
+            questionCounter.innerText = `Otázka ${currentQuestionIndex + 1} z ${testQuestions.length}`;
+            questionCategory.innerText = currentQA.cat;
+            questionText.innerText = currentQA.q;
+            
+            const progressPct = ((currentQuestionIndex + 1) / testQuestions.length) * 100;
+            progressBar.style.width = `${progressPct}%`;
+            
+            // Build tricky list of choices
+            const options = getTrickyOptions(currentQA, QUESTIONS_DATA, shuffleQuestions.checked);
+            
+            optionsContainer.innerHTML = '';
+            options.forEach((opt, idx) => {
+                const charCode = String.fromCharCode(65 + idx); // A, B, C, D
+                const btn = document.createElement('button');
+                btn.className = "flex items-start w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/30 transition duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500/10 dark:border-slate-800 dark:hover:bg-slate-800/50";
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm mr-3 transition dark:bg-slate-800 dark:text-slate-300 select-none">${charCode}</span>
+                    <span class="text-xs sm:text-sm font-medium pt-0.5 text-slate-700 dark:text-slate-200">${escapeHtml(opt.text)}</span>
+                `;
+                
+                btn.addEventListener('click', () => selectOption(btn, opt, options));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(clickedBtn, selectedOpt, allChoices) {
+            if (isAnswered) return;
+            isAnswered = true;
+            
+            const currentQA = testQuestions[currentQuestionIndex];
+            const isCorrect = selectedOpt.isCorrect;
+            
+            // Store choice metadata
+            userAnswers.push({
+                questionObj: currentQA,
+                selectedText: selectedOpt.text,
+                isCorrect: isCorrect
+            });
+            
+            // Scoring updates
+            if (isCorrect) {
+                score.correct++;
+                scoreCorrect.innerText = score.correct;
+            } else {
+                score.wrong++;
+                scoreWrong.innerText = score.wrong;
+            }
+            
+            // Visual indicators for choice styling
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                const choice = allChoices[idx];
+                const indicator = btn.querySelector('span:first-child');
+                
+                btn.classList.remove('hover:border-brand-500', 'hover:bg-brand-50/30', 'dark:hover:bg-slate-800/50');
+                btn.classList.add('cursor-not-allowed');
+                
+                if (choice.isCorrect) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/20', 'dark:bg-emerald-950/20', 'dark:border-emerald-800');
+                    indicator.className = "flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500 text-white font-bold text-xs sm:text-sm mr-3 select-none";
+                } else if (choice.text === selectedOpt.text && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50/20', 'dark:bg-rose-950/20', 'dark:border-rose-900');
+                    indicator.className = "flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-lg bg-rose-500 text-white font-bold text-xs sm:text-sm mr-3 select-none";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // If Practice Mode: show detailed explanation
+            if (gameMode === "practice") {
+                showFeedback(isCorrect, currentQA.a);
+            }
+            
+            nextBtn.classList.remove('hidden');
+            if (currentQuestionIndex === testQuestions.length - 1) {
+                nextBtn.innerText = "Vyhodnotit test";
+            } else {
+                nextBtn.innerText = "Další otázka";
+            }
+        }
+
+        function showFeedback(isCorrect, answer) {
+            feedbackPanel.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackPanel.className = "p-5 rounded-xl border border-emerald-200 bg-emerald-50/20 dark:border-emerald-900/40 dark:bg-emerald-950/10";
+                feedbackIcon.className = "p-1.5 rounded-full bg-emerald-500 text-white mt-0.5 flex-shrink-0";
+                feedbackIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>`;
+                feedbackTitle.className = "font-bold text-base text-emerald-800 dark:text-emerald-400";
+                feedbackTitle.innerText = "Skvěle! To je správně.";
+                feedbackExplanation.innerText = "Vynikající práce, dokonale ovládáš tuto definici.";
+            } else {
+                feedbackPanel.className = "p-5 rounded-xl border border-rose-200 bg-rose-50/20 dark:border-rose-900/40 dark:bg-rose-950/10";
+                feedbackIcon.className = "p-1.5 rounded-full bg-rose-500 text-white mt-0.5 flex-shrink-0";
+                feedbackIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                feedbackTitle.className = "font-bold text-base text-rose-800 dark:text-rose-400";
+                feedbackTitle.innerText = "Pozor, chyba!";
+                feedbackExplanation.innerHTML = `Přesné znění definice:<br><strong class="font-bold text-slate-800 dark:text-white">${escapeHtml(answer)}</strong>`;
+            }
+        }
+
+        // Action handlers
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < testQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        skipBtn.addEventListener('click', () => {
+            if (isAnswered) return;
+            // Record skipped as incorrect/wrong
+            userAnswers.push({
+                questionObj: testQuestions[currentQuestionIndex],
+                selectedText: "[Otázka byla přeskočena]",
+                isCorrect: false
+            });
+            score.wrong++;
+            scoreWrong.innerText = score.wrong;
+            
+            if (currentQuestionIndex < testQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        quitBtn.addEventListener('click', () => {
+            if (confirm("Opravdu chceš ukončit rozpracovaný test? Tvoje aktuální skóre propadne.")) {
+                welcomeScreen.classList.remove('hidden');
+                gameplayScreen.classList.add('hidden');
+            }
+        });
+
+        // --- RESULTS EVALUATION ---
+        function showResults() {
+            gameplayScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            
+            const total = testQuestions.length;
+            const correctCount = score.correct;
+            const percentage = Math.round((correctCount / total) * 100);
+            
+            finalScoreText.innerText = `${correctCount} / ${total}`;
+            finalPercentText.innerText = `${percentage} %`;
+            
+            // Dynamic verdict styling and text based on standard scores
+            if (percentage === 100) {
+                finalVerdictText.innerText = "Mistrovský výkon! 👑";
+                finalVerdictText.className = "block text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-3 animate-bounce";
+            } else if (percentage >= 90) {
+                finalVerdictText.innerText = "Vynikající výsledek, jsi dokonale připraven! 🌟";
+                finalVerdictText.className = "block text-lg font-bold text-emerald-500 dark:text-emerald-400 mt-3";
+            } else if (percentage >= 70) {
+                finalVerdictText.innerText = "Velmi slušné! Chce to jen doladit detaily. 👍";
+                finalVerdictText.className = "block text-lg font-bold text-amber-500 dark:text-amber-400 mt-3";
+            } else {
+                finalVerdictText.innerText = "Chce to ještě trénink. Projdi si chyby. 📚";
+                finalVerdictText.className = "block text-lg font-bold text-rose-500 dark:text-rose-400 mt-3";
+            }
+
+            // Construct list of mistakes
+            const mistakes = userAnswers.filter(ans => !ans.isCorrect);
+            if (mistakes.length > 0) {
+                mistakesReviewContainer.classList.remove('hidden');
+                mistakesList.innerHTML = '';
+                
+                mistakes.forEach((m, index) => {
+                    const row = document.createElement('div');
+                    row.className = "p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 dark:border-slate-800 dark:bg-slate-900/50";
+                    row.innerHTML = `
+                        <div class="flex items-start justify-between gap-3">
+                            <h4 class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200">${index + 1}. ${escapeHtml(m.questionObj.q)}</h4>
+                            <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 shrink-0">Chyba</span>
+                        </div>
+                        <div class="text-xs space-y-1 pl-1 border-l-2 border-rose-300 dark:border-rose-900">
+                            <p class="text-rose-600 dark:text-rose-400"><strong class="font-semibold">Tvoje odpověď:</strong> ${escapeHtml(m.selectedText)}</p>
+                            <p class="text-emerald-600 dark:text-emerald-400"><strong class="font-semibold">Správná definice:</strong> ${escapeHtml(m.questionObj.a)}</p>
+                        </div>
+                    `;
+                    mistakesList.appendChild(row);
+                });
+            } else {
+                mistakesReviewContainer.classList.add('hidden');
+            }
+        }
+
+        // Retry mistakes feature
+        retryMistakesBtn.addEventListener('click', () => {
+            const mistakes = userAnswers.filter(ans => !ans.isCorrect);
+            if (mistakes.length === 0) return;
+
+            testQuestions = mistakes.map(m => m.questionObj);
+            if (shuffleQuestions.checked) {
+                shuffleArray(testQuestions);
+            }
+
+            startTest();
+        });
+
+        restartBtn.addEventListener('click', () => {
+            resultsScreen.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+        });
+
+        // --- STUDY VOCABULARY SECTION ---
+        function initVocab() {
+            renderVocab();
+            
+            // Re-bind listeners for searching/filtering
+            vocabSearch.removeEventListener('input', renderVocab);
+            vocabSearch.addEventListener('input', renderVocab);
+            
+            vocabCatFilter.removeEventListener('change', renderVocab);
+            vocabCatFilter.addEventListener('change', renderVocab);
+        }
+
+        function renderVocab() {
+            const query = vocabSearch.value.toLowerCase();
+            const cat = vocabCatFilter.value;
+            
+            let filtered = QUESTIONS_DATA;
+            if (cat !== 'all') {
+                filtered = filtered.filter(item => item.cat === cat);
+            }
+            if (query) {
+                filtered = filtered.filter(item => 
+                    item.term.toLowerCase().includes(query) || 
+                    item.q.toLowerCase().includes(query) || 
+                    item.a.toLowerCase().includes(query)
+                );
+            }
+            
+            vocabTotalCount.textContent = filtered.length;
+            vocabListContainer.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                vocabListContainer.innerHTML = `
+                    <div class="md:col-span-2 text-center py-12 text-slate-400 dark:text-slate-500 bg-white rounded-2xl border border-dashed border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+                        Nebyly nalezeny žádné odpovídající pojmy. Zkus změnit vyhledávaný výraz.
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between space-y-4";
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-50 px-2.5 py-1 rounded-md dark:bg-brand-950/40">${item.cat}</span>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider">${item.sub}</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-slate-800 dark:text-slate-100">${escapeHtml(item.term)}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 italic">Otázka: ${escapeHtml(item.q)}</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 border-t border-slate-50 pt-2 mt-1 dark:border-slate-850">${escapeHtml(item.a)}</p>
+                    </div>
+                `;
+                vocabListContainer.appendChild(card);
+            });
+        }
+
+        // --- CUSTOM MODAL SYSTEM ---
+        function showNotification(title, msg) {
+            // Self-contained custom clean safe modal UI
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm";
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 max-w-sm w-full shadow-2xl dark:bg-slate-900 dark:border-slate-850 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-white">${escapeHtml(title)}</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(msg)}</p>
+                    <div class="flex justify-end pt-2">
+                        <button class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-5 py-2 rounded-xl transition shadow-md shadow-brand-500/10 text-sm">Rozumím</button>
+                    </div>
+                </div>
+            `;
+            modal.querySelector('button').addEventListener('click', () => modal.remove());
+            document.body.appendChild(modal);
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Initialize setup on window load
+        window.onload = function() {
+            initSetupScreen();
+            switchTab('test');
+        }
+    </script>
+</body>
+</html>
